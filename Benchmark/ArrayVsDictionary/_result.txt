@@ -1,0 +1,33 @@
+﻿BenchmarkDotNet v0.15.4, Windows 11 (10.0.26200.6899)
+AMD Ryzen 7 9700X 3.80GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 9.0.306
+  [Host]               : .NET 8.0.21 (8.0.21, 8.0.2125.47513), X64 RyuJIT x86-64-v4
+  .NET 8.0             : .NET 8.0.21 (8.0.21, 8.0.2125.47513), X64 RyuJIT x86-64-v4
+  .NET Framework 4.7.2 : .NET Framework 4.8.1 (4.8.9221.0), X64 RyuJIT VectorSize=256
+
+
+| Method           | Job                  | Runtime              | ItemsCount | Mean      | Error    | StdDev   | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
+|----------------- |--------------------- |--------------------- |----------- |----------:|---------:|---------:|------:|--------:|-------:|----------:|------------:|
+| ArrayLookup      | .NET 8.0             | .NET 8.0             | 4          |  33.07 ns | 0.604 ns | 1.247 ns |  1.00 |    0.05 | 0.0019 |      32 B |        1.00 |
+| DictionaryLookup | .NET 8.0             | .NET 8.0             | 4          |  26.35 ns | 0.090 ns | 0.075 ns |  0.80 |    0.03 | 0.0019 |      32 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 4          |  70.64 ns | 0.911 ns | 0.808 ns |  1.00 |    0.02 | 0.0153 |      96 B |        1.00 |
+| DictionaryLookup | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 4          |  76.53 ns | 1.154 ns | 1.079 ns |  1.08 |    0.02 | 0.0153 |      96 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET 8.0             | .NET 8.0             | 8          |  36.53 ns | 0.686 ns | 0.642 ns |  1.00 |    0.02 | 0.0019 |      32 B |        1.00 |
+| DictionaryLookup | .NET 8.0             | .NET 8.0             | 8          |  27.85 ns | 0.505 ns | 0.473 ns |  0.76 |    0.02 | 0.0019 |      32 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 8          |  73.86 ns | 1.238 ns | 1.158 ns |  1.00 |    0.02 | 0.0153 |      96 B |        1.00 |
+| DictionaryLookup | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 8          |  70.29 ns | 1.113 ns | 1.041 ns |  0.95 |    0.02 | 0.0153 |      96 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET 8.0             | .NET 8.0             | 16         |  41.35 ns | 0.580 ns | 0.542 ns |  1.00 |    0.02 | 0.0019 |      32 B |        1.00 |
+| DictionaryLookup | .NET 8.0             | .NET 8.0             | 16         |  32.25 ns | 0.294 ns | 0.275 ns |  0.78 |    0.01 | 0.0019 |      32 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 16         |  82.43 ns | 1.142 ns | 1.068 ns |  1.00 |    0.02 | 0.0153 |      96 B |        1.00 |
+| DictionaryLookup | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 16         |  79.24 ns | 0.820 ns | 0.727 ns |  0.96 |    0.01 | 0.0153 |      96 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET 8.0             | .NET 8.0             | 32         |  56.45 ns | 1.129 ns | 1.427 ns |  1.00 |    0.03 | 0.0019 |      32 B |        1.00 |
+| DictionaryLookup | .NET 8.0             | .NET 8.0             | 32         |  38.22 ns | 0.663 ns | 0.588 ns |  0.68 |    0.02 | 0.0019 |      32 B |        1.00 |
+|                  |                      |                      |            |           |          |          |       |         |        |           |             |
+| ArrayLookup      | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 32         | 103.96 ns | 1.744 ns | 1.546 ns |  1.00 |    0.02 | 0.0153 |      96 B |        1.00 |
+| DictionaryLookup | .NET Framework 4.7.2 | .NET Framework 4.7.2 | 32         |  89.42 ns | 1.119 ns | 1.046 ns |  0.86 |    0.02 | 0.0153 |      96 B |        1.00 |
